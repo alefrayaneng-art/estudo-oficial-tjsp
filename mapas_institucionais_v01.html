@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem é quem em volta do oficial de justiça · TJSP</title>
+<style>
+:root{color-scheme:light dark;--fundo:#f6f5f1;--papel:#fff;--tinta:#1d2430;--suave:#5b6573;--linha:#d9dbe0;--azul:#1f5fae;--verde:#1d7a46;--vermelho:#b3261e;--amarelo:#9a6700;--cinza:#6b7280;--realce:#eef3fb}
+@media (prefers-color-scheme:dark){:root{--fundo:#15181d;--papel:#1e232a;--tinta:#e8eaed;--suave:#a4adb9;--linha:#353c46;--azul:#7fb0f0;--verde:#5cc28a;--vermelho:#f08a80;--amarelo:#e2b54a;--cinza:#9aa3ae;--realce:#24303f}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--tinta)}
+main{max-width:860px;margin:0 auto;padding:1rem .9rem 4rem}
+h1{font-size:1.45rem;margin:.4rem 0 .2rem}
+h2{font-size:1.2rem;margin:2.2rem 0 .4rem;padding-top:.6rem;border-top:2px solid var(--linha)}
+h3{font-size:1rem;margin:1.2rem 0 .3rem}
+.sub{color:var(--suave);margin:0 0 1rem}
+nav.ind{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+nav.ind a{border:1px solid var(--linha);background:var(--papel);border-radius:999px;padding:.25rem .7rem;color:var(--tinta);text-decoration:none;font-size:.9rem}
+nav.ind a:hover{background:var(--realce)}
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem;margin:.7rem 0}
+.aviso{border-left:4px solid var(--amarelo)}
+.leg{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.88rem;color:var(--suave);margin:.4rem 0}
+.leg span{display:inline-flex;align-items:center;gap:.35rem}
+.leg i{display:inline-block;width:22px;height:0;border-top:3px solid}
+.leg i.trac{border-top-style:dashed}
+.c-verde{color:var(--verde)}.c-azul{color:var(--azul)}.c-vermelho{color:var(--vermelho)}.c-amarelo{color:var(--amarelo)}.c-cinza{color:var(--cinza)}
+.art{font-size:.82rem;color:var(--suave);white-space:nowrap}
+/* Mapa 1: árvore */
+ul.arv,ul.arv ul{list-style:none;margin:0;padding:0}
+ul.arv ul{margin-left:1.1rem;padding-left:.9rem;border-left:2px solid var(--linha)}
+ul.arv li{position:relative;margin:.45rem 0}
+ul.arv ul>li::before{content:"";position:absolute;left:-.9rem;top:1.15rem;width:.75rem;border-top:2px solid var(--linha)}
+.no{display:inline-block;background:var(--papel);border:1px solid var(--linha);border-left:5px solid var(--cinza);border-radius:8px;padding:.35rem .6rem;max-width:100%}
+.no>b{display:block}
+.no small{display:block;color:var(--suave);font-size:.84rem;line-height:1.35}
+.no.ext{border-left-color:var(--cinza)}.no.cup{border-left-color:var(--amarelo)}.no.adm{border-left-color:var(--azul)}.no.cor{border-left-color:var(--vermelho)}.no.jur{border-left-color:var(--verde)}
+.no.voce{border:2px solid var(--azul);background:var(--realce)}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:4px;padding:0 .35rem;margin-left:.3rem;vertical-align:middle;border:1px solid currentColor}
+/* Mapa 2: grafo */
+.grafo-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:720px){.grafo-wrap{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--tinta);font-family:system-ui,sans-serif}
+.gno{cursor:pointer}
+.gno rect{fill:var(--papel);stroke:var(--linha);stroke-width:1.5}
+.gno:hover rect,.gno:focus rect{stroke:var(--tinta)}
+.gno.ativo rect{stroke-width:3}
+.gno:focus{outline:none}
+.aresta{stroke-width:2.5;fill:none;opacity:.85}
+.aresta.apagada{opacity:.12}
+#painel h3{margin-top:0}
+#painel ul{padding-left:1.1rem;margin:.3rem 0}
+#painel li{margin:.3rem 0}
+/* Mapa 3: fluxo */
+ol.fluxo{list-style:none;counter-reset:p;margin:0;padding:0}
+ol.fluxo>li{counter-increment:p;position:relative;padding:0 0 .9rem 2.6rem}
+ol.fluxo>li::before{content:counter(p);position:absolute;left:0;top:.1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--azul);color:var(--papel);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+ol.fluxo>li::after{content:"";position:absolute;left:.9rem;top:2.1rem;bottom:.1rem;border-left:2px solid var(--linha)}
+ol.fluxo>li:last-child::after{display:none}
+.quem{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.desvio{margin:.35rem 0 0;padding:.35rem .6rem;border:1px dashed var(--linha);border-radius:8px;font-size:.92rem}
+.desvio::before{content:"↳ ";color:var(--vermelho);font-weight:700}
+/* Mapa 4: pirâmide */
+.pir{display:flex;flex-direction:column;align-items:center;gap:4px;margin:.6rem 0}
+.deg{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:.4rem .7rem;text-align:center;cursor:pointer;font-size:.95rem;width:100%}
+.deg:hover,.deg.ativo{background:var(--realce);border-color:var(--azul)}
+.deg b{display:block}
+.deg small{color:var(--suave);font-size:.8rem}
+#degInfo{min-height:4rem}
+/* tabelas */
+.tab-rolo{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--papel)}
+th,td{border:1px solid var(--linha);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--realce)}
+@media (max-width:600px){
+ table.cel thead{display:none}
+ table.cel tr{display:block;border:1px solid var(--linha);border-radius:8px;margin:.5rem 0;background:var(--papel)}
+ table.cel td{display:block;border:0;border-bottom:1px solid var(--linha)}
+ table.cel td:last-child{border-bottom:0}
+ table.cel td::before{content:attr(data-l);display:block;font-size:.76rem;font-weight:700;color:var(--suave);text-transform:uppercase;letter-spacing:.03em}
+}
+/* decisão */
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media (max-width:600px){.dec{grid-template-columns:1fr}}
+.dec .cartao{margin:0}
+.carreira{display:flex;flex-wrap:wrap;gap:.35rem;align-items:stretch;margin:.5rem 0}
+.carreira .et{flex:1 1 140px;background:var(--papel);border:1px solid var(--linha);border-top:5px solid var(--azul);border-radius:8px;padding:.45rem .6rem;font-size:.9rem}
+.carreira .et b{display:block}
+.carreira .seta{align-self:center;color:var(--suave);font-size:1.2rem}
+@media (max-width:600px){.carreira .seta{transform:rotate(90deg);width:100%;text-align:center}}
+.penas{display:flex;flex-direction:column;gap:3px;margin:.5rem 0}
+.penas div{border-radius:6px;padding:.35rem .7rem;color:#fff;font-weight:600;font-size:.95rem}
+.penas small{font-weight:400;opacity:.95}
+details{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:.5rem .8rem;margin:.45rem 0}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:.35rem}
+dl.sig{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .8rem;margin:.4rem 0}
+dl.sig dt{font-weight:700}dl.sig dd{margin:0}
+a{color:var(--azul)}
+.cap{font-size:.86rem;color:var(--suave);margin:.2rem 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Quem é quem em volta do oficial de justiça</h1>
+<p class="sub">TJSP · hierarquia, fiscalização, instrumentos e normas. Material de estudo, versão 01 (13/12/2026; Estatuto acrescentado no mesmo dia).</p>
+
+<nav class="ind" aria-label="Mapas desta página">
+ <a href="#m1">1. Da cúpula ao oficial</a><a href="#m2">2. Grafo do oficial</a><a href="#m3">3. Caminho do mandado</a><a href="#m4">4. Escada das normas</a><a href="#m5">5. Instrumentos</a><a href="#m6">6. Dentro × fora do processo</a><a href="#m9">7. O servidor (Estatuto)</a><a href="#m7">Siglas</a><a href="#m8">Teste-se</a>
+</nav>
+
+<div class="cartao aviso"><b>Como ler.</b> As cores são as mesmas em todos os mapas:
+ <div class="leg">
+  <span class="c-verde"><i></i>ordem no processo (o juiz da causa manda)</span>
+  <span class="c-vermelho"><i class="trac"></i>fiscalização e disciplina (correição)</span>
+  <span class="c-azul"><i></i>rotina de trabalho (expedir, distribuir, conferir)</span>
+  <span class="c-amarelo"><i></i>quem faz as regras</span>
+  <span class="c-cinza"><i></i>fora do TJSP ou fora da hierarquia</span>
+ </div>
+ O que vem com artigo (por exemplo, <span class="art">NSCGJ 1.005</span>) está na lei ou nas Normas da Corregedoria e pode cair na prova. O que vem marcado <b>organização interna</b> é como o Tribunal se divide por dentro: os nomes mudam de tempos em tempos e não estão no edital.
+</div>
+
+<!-- ======================= MAPA 1 ======================= -->
+<h2 id="m1">1. Da cúpula ao oficial</h2>
+<p>Comece pelo fim: você, o oficial, está ligado a <b>duas linhas</b>. Pela linha do processo, obedece ao <b>juiz da causa</b>. Pela linha administrativa, presta contas à <b>SADM</b> e ao seu <b>Juiz Corregedor Permanente</b>, que respondem à <b>Corregedoria Geral da Justiça</b>.</p>
+<ul class="arv">
+ <li><span class="no ext"><b>CNJ · Conselho Nacional de Justiça</b><small>Fora do TJSP. Controla a atuação administrativa e financeira de todo o Judiciário e pode expedir atos regulamentares (resoluções). <span class="art">CF 103-B, § 4º</span></small></span>
+ <ul>
+  <li><span class="no cup"><b>Tribunal de Justiça de São Paulo</b><small>Elabora o próprio regimento e organiza as suas secretarias e os serviços dos juízos, velando pela atividade correicional. <span class="art">CF 96, I, a e b</span> · autonomia administrativa e financeira <span class="art">CF 99</span></small></span>
+  <ul>
+   <li><span class="no cup"><b>Tribunal Pleno</b><small>Todos os desembargadores. Elege a cúpula.</small></span></li>
+   <li><span class="no cup"><b>Órgão Especial</b><small>Faz as vezes do Pleno nas funções administrativas e normativas (no TJSP, 25 desembargadores; a CF admite de 11 a 25). Aprova o Regimento Interno e edita resoluções. <span class="art">CF 93, XI</span></small></span></li>
+   <li><span class="no cup"><b>Conselho Superior da Magistratura (CSM)</b><small>7 desembargadores: Presidente, Vice-Presidente, Corregedor-Geral, Decano e os 3 presidentes de Seção (Direito Privado, Público e Criminal). Edita provimentos e dá as "determinações" sobre setores dos oficiais. <span class="art">RITJSP 15–16</span> · <span class="art">NSCGJ 1.007</span></small></span></li>
+   <li><span class="no adm"><b>Presidência</b><small>Administra o Tribunal. Define os critérios para a SADM virar unidade própria <span class="art">NSCGJ 1.003</span> e designa o oficial para acumular em outra comarca <span class="art">NSCGJ 1.052, II</span>.</small></span>
+    <ul><li><span class="no adm"><b>Secretarias</b> <span class="tag c-cinza">organização interna</span><small>Secretaria da Primeira Instância (SPI, apoio às varas e aos fóruns), Gestão de Pessoas (SGP, vida funcional do servidor), Tecnologia da Informação (STI), Orçamento e Finanças (SOF), Judiciária (2º grau), entre outras.</small></span></li></ul>
+   </li>
+   <li><span class="no cor"><b>Corregedoria Geral da Justiça (CGJ)</b><small>Fiscaliza a primeira instância e edita as <b>Normas de Serviço (NSCGJ)</b> por provimento (Provimentos CG 50/1989 e 30/2013). Julga o recurso contra o Juiz Corregedor da SADM <span class="art">NSCGJ 996, p. ú.</span></small></span>
+    <ul><li><span class="no cor"><b>DICOGE</b> · Diretoria da Corregedoria<small>Recebe, até o 8º dia útil do mês, a relação dos mandados gratuitos cumpridos, pelo SMG. <span class="art">NSCGJ 1.046</span></small></span></li></ul>
+   </li>
+  </ul>
+  </li>
+  <li><span class="no adm"><b>Primeira instância: comarca ou foro</b><small>Cada comarca tem pelo menos tantos oficiais quantos forem os juízos. <span class="art">CPC 151</span></small></span>
+  <ul>
+   <li><span class="no cor"><b>Juiz Diretor do Fórum</b><small>Chefia administrativa do prédio. Onde não há SADM própria, recebe pedidos como o de restituição de diligência paga a mais. <span class="art">NSCGJ 1.043, I</span></small></span></li>
+   <li><span class="no jur"><b>Juiz de Direito da vara (juiz da causa)</b><small>Dá a ordem que o oficial cumpre. Também é o <b>corregedor permanente</b> do seu cartório.</small></span>
+    <ul><li><span class="no adm"><b>Ofício de Justiça (cartório)</b><small><b>Escrivão judicial</b> (o dirigente) e os escreventes. Redige e emite o mandado, classifica, recebe a certidão e junta aos autos. <span class="art">CPC 152, I</span> · <span class="art">NSCGJ 1.000, 1.014, 1.034</span></small></span></li></ul>
+   </li>
+   <li><span class="no cor"><b>Juiz Corregedor Permanente da SADM</b><small>Exerce a função correcional sobre a SADM, os servidores e os oficiais vinculados: organização, prazos, ressarcimento, assiduidade e disciplina. <span class="art">NSCGJ 1.005</span></small></span>
+    <ul><li><span class="no adm"><b>SADM · Seção Administrativa de Distribuição de Mandados</b><small>A "central de mandados". Pode ser unidade própria ou um setor dentro da vara. Um <b>servidor responsável</b> confere, distribui e cobra. <span class="art">NSCGJ 1.003, 1.006</span></small></span>
+     <ul><li><span class="no voce"><b>Oficial de Justiça</b> <span class="tag c-azul">você</span><small>Auxiliar da Justiça <span class="art">CPC 149</span>. Cumpre pessoalmente o mandado e executa as ordens do juiz a que estiver subordinado. <span class="art">CPC 154</span> · <span class="art">NSCGJ 997</span></small></span></li></ul>
+    </li></ul>
+   </li>
+  </ul>
+  </li>
+ </ul>
+ </li>
+</ul>
+<p class="cap">"Juiz corregedor permanente" não é um cargo à parte: é o próprio juiz de primeira instância quando fiscaliza uma unidade (o seu cartório ou a SADM). A Corregedoria Geral fica acima dele nessa função.</p>
+
+<!-- ======================= MAPA 2 ======================= -->
+<h2 id="m2">2. Grafo: quem faz o quê com o oficial</h2>
+<p>Toque num nome para ver a relação e os artigos. A cor da linha diz o tipo de relação.</p>
+<div class="grafo-wrap">
+ <div class="cartao" style="padding:.4rem"><svg id="grafo" viewBox="0 0 420 420" role="group" aria-label="Grafo das relações do oficial de justiça"></svg></div>
+ <div class="cartao" id="painel" aria-live="polite"><h3>Escolha um nó</h3><p>Comece pelo <b>juiz da causa</b> e pelo <b>Juiz Corregedor Permanente</b>: a diferença entre os dois é a pergunta mais comum sobre a hierarquia.</p></div>
+</div>
+
+<!-- ======================= MAPA 3 ======================= -->
+<h2 id="m3">3. O caminho do mandado</h2>
+<ol class="fluxo">
+ <li><span class="quem c-verde">Juiz da causa</span><br>Decide que um ato deve ser feito por oficial (citar, intimar, penhorar, prender…).</li>
+ <li><span class="quem c-azul">Ofício de Justiça · escrivão</span><br>Redige e emite o mandado com as peças indispensáveis e, se for pago, com a GRD e o comprovante. Classifica conforme a decisão do juiz (comum, plantão imediato…). <span class="art">CPC 152, I · NSCGJ 1.000, 1.014</span></li>
+ <li><span class="quem c-azul">SADM · servidor responsável</span><br>Antes de distribuir, verifica as formalidades. Distribui pelo setor ou zona do CEP. <span class="art">NSCGJ 1.007, 1.018, 1.019</span>
+  <div class="desvio">Irregular? A SADM pede correção ao Ofício e justifica no sistema. No plantão, ela mesma corrige, se der. <span class="art">1.019, I e II</span></div></li>
+ <li><span class="quem c-azul">Oficial de Justiça</span><br>Ao receber, confere se o endereço está no seu setor, se há documentos e se o valor recolhido basta. <span class="art">NSCGJ 1.023</span>
+  <div class="desvio">Achou irregularidade? Devolve em até <b>24 horas</b>. Depois disso, só se a falha for insanável. <span class="art">1.023, § 1º</span></div></li>
+ <li><span class="quem c-azul">Oficial de Justiça</span><br>Cumpre pessoalmente todos os atos, no endereço principal e nos lindeiros, e esgota os meios antes de certificar que não conseguiu. <span class="art">NSCGJ 1.024, 1.031 · CPC 154, I</span>
+  <div class="desvio">Precisa de mais prazo? Pede ao <b>juiz do feito</b>, sem devolver o mandado, com <b>48 horas</b> de antecedência. <span class="art">1.001, § 1º</span></div>
+  <div class="desvio">Precisa de arrombamento ou reforço policial? Pede ao <b>juiz do feito</b>, sem devolver, em modelo padronizado. <span class="art">1.024, § 2º</span></div>
+  <div class="desvio">O endereço novo fica em outro setor? Devolve e certifica quem informou. <span class="art">1.027, § 1º</span></div></li>
+ <li><span class="quem c-azul">Oficial de Justiça</span><br>Lança o resultado no sistema e emite a <b>certidão</b> e, quando é o caso, o <b>auto</b> ou o <b>termo</b>. <span class="art">NSCGJ 1.032, 1.033</span></li>
+ <li><span class="quem c-azul">SADM</span><br>Confere a devolução. Se estiver irregular, volta para a fila do oficial, que corrige em <b>48 horas</b>. Cobra os prazos vencidos a cada <b>30 dias</b>. <span class="art">NSCGJ 1.021, 1.022</span></li>
+ <li><span class="quem c-azul">Ofício de Justiça</span><br>Cadastra os dados e libera nos autos a certidão assinada pelo oficial. <span class="art">NSCGJ 1.034</span> Todo mês, o escrivão relaciona os mandados que estão com os oficiais e comunica ao Juiz Corregedor Permanente. <span class="art">NSCGJ 1.017</span></li>
+ <li><span class="quem c-verde">Juiz da causa</span><br>Lê a certidão e decide o próximo passo do processo.</li>
+</ol>
+<div class="cartao"><b>Ramo do dinheiro (ressarcimento).</b> Mandado pago: a parte recolhe a GRD <span class="art">1.041</span>; o oficial faz a relação, assinada pelo escrivão ou pelo responsável da SADM e pelo Juiz Corregedor <span class="art">1.042</span>. Mandado gratuito: um oficial por vara ou setor, <b>escolhido pelos demais</b>, preenche os mapas mensais <span class="art">1.047</span>; o escrivão ou o responsável da SADM manda a relação à <b>DICOGE</b> até o 8º dia útil <span class="art">1.046</span>.</div>
+
+<!-- ======================= MAPA 4 ======================= -->
+<h2 id="m4">4. Escada das normas</h2>
+<p>De cima para baixo, quem pode mais. Uma norma de baixo <b>não pode contrariar</b> as de cima: uma portaria do juiz não muda as NSCGJ, e as NSCGJ não mudam o CPC. Toque num degrau.</p>
+<div class="pir" id="pir"></div>
+<div class="cartao" id="degInfo" aria-live="polite">Toque num degrau para ver quem edita e um exemplo do seu edital.</div>
+<p class="cap">É uma escada simplificada para estudo. O Regimento Interno e as resoluções do CNJ tiram a força diretamente da Constituição (CF 96 e 103-B), por isso a doutrina discute a "altura" exata deles em relação às leis. Na prova, o que mais importa é a regra de não contrariar o que está acima.</p>
+
+<!-- ======================= MAPA 5 ======================= -->
+<h2 id="m5">5. Instrumentos: quem emite, para quê</h2>
+<div class="tab-rolo"><table class="cel">
+<thead><tr><th>Instrumento</th><th>Quem faz</th><th>Para quê</th><th>Base</th></tr></thead>
+<tbody>
+<tr><td data-l="Instrumento"><b>Mandado</b></td><td data-l="Quem faz">Escrivão (Ofício), por ordem do juiz</td><td data-l="Para quê">Ordem escrita que o oficial cumpre</td><td data-l="Base">CPC 152, I · NSCGJ 1.000, 1.011</td></tr>
+<tr><td data-l="Instrumento"><b>Carta precatória</b></td><td data-l="Quem faz">Escrivão, por ordem do juiz</td><td data-l="Para quê">Pedir a juiz de outra comarca que faça o ato lá (o compartilhamento entre SADMs a dispensa na maioria dos casos)</td><td data-l="Base">CPC 152, I · NSCGJ 1.010</td></tr>
+<tr><td data-l="Instrumento"><b>Aditamento</b></td><td data-l="Quem faz">Ofício, por e-mail à SADM, com cópia ao oficial</td><td data-l="Para quê">Acrescentar ao mandado ainda não cumprido</td><td data-l="Base">NSCGJ 1.016</td></tr>
+<tr><td data-l="Instrumento"><b>Certidão</b></td><td data-l="Quem faz">Oficial de Justiça</td><td data-l="Para quê">Contar o que fez: resultado, pessoa, endereço, ato, data e hora</td><td data-l="Base">CPC 154, I · NSCGJ 1.033</td></tr>
+<tr><td data-l="Instrumento"><b>Auto</b></td><td data-l="Quem faz">Oficial ou executor</td><td data-l="Para quê">Registrar ato de força ou de constrição: penhora, arrombamento, busca, resistência</td><td data-l="Base">CPC 846 · CPP 245, § 7º · CPP 292</td></tr>
+<tr><td data-l="Instrumento"><b>Requerimento padronizado</b></td><td data-l="Quem faz">Oficial, ao juiz do feito</td><td data-l="Para quê">Prorrogar prazo (48 h antes) ou pedir arrombamento ou reforço, sem devolver o mandado</td><td data-l="Base">NSCGJ 1.001, § 1º; 1.024, § 2º</td></tr>
+<tr><td data-l="Instrumento"><b>Ofício de apresentação</b></td><td data-l="Quem faz">Unidade de origem</td><td data-l="Para quê">Apresentar o oficial no fórum de comarca de estado vizinho</td><td data-l="Base">NSCGJ 1.028, § 1º</td></tr>
+<tr><td data-l="Instrumento"><b>GRD</b></td><td data-l="Quem faz">A parte ou o interessado</td><td data-l="Para quê">Recolher o valor da diligência paga</td><td data-l="Base">NSCGJ 1.041</td></tr>
+<tr><td data-l="Instrumento"><b>Relação e mapas</b></td><td data-l="Quem faz">Oficial; assinam o escrivão ou a SADM e o Juiz Corregedor</td><td data-l="Para quê">Pedir o ressarcimento de mandados pagos e gratuitos</td><td data-l="Base">NSCGJ 1.042, 1.047</td></tr>
+<tr><td data-l="Instrumento"><b>Livros da SADM</b></td><td data-l="Quem faz">SADM que seja unidade própria</td><td data-l="Para quê">Registrar visitas e correições, portarias e ordens de serviço, feitos administrativos, protocolos…</td><td data-l="Base">NSCGJ 1.004</td></tr>
+</tbody></table></div>
+
+<!-- ======================= MAPA 6 ======================= -->
+<h2 id="m6">6. Dentro × fora do processo: quem resolve a dúvida?</h2>
+<p>A pergunta-chave do art. 996 das NSCGJ: <b>a dúvida é do processo ou do serviço?</b></p>
+<div class="dec">
+ <div class="cartao" style="border-left:5px solid var(--verde)"><b class="c-verde">Dentro do processo → juiz da causa</b><ul><li>Pode citar por hora certa? Qual endereço vale?</li><li>Prorrogar o prazo do mandado <span class="art">1.001</span></li><li>Autorizar arrombamento ou força policial <span class="art">1.024</span></li></ul><small>Recurso: os do próprio processo (CPC ou CPP).</small></div>
+ <div class="cartao" style="border-left:5px solid var(--vermelho)"><b class="c-vermelho">Fora do processo → Juiz Corregedor da SADM</b><ul><li>Setor de atuação, rodízio, escala <span class="art">1.008</span></li><li>Cota e ressarcimento <span class="art">1.038</span></li><li>Assiduidade e disciplina <span class="art">1.005</span></li></ul><small>Recurso à <b>Corregedoria Geral</b>, em <b>15 dias</b>, <b>sem efeito suspensivo</b>, em instrumento apartado. <span class="art">996, p. ú.</span></small></div>
+</div>
+
+
+<!-- ======================= MAPA 7: ESTATUTO ======================= -->
+<h2 id="m9">7. O servidor na Lei 10.261/68 (Estatuto dos Servidores de SP)</h2>
+<p>O oficial de justiça do TJSP é <b>funcionário público civil do Estado</b>. Além das regras do processo (juiz, cartório, SADM), vale para ele o Estatuto, que se aplica aos funcionários dos 3 Poderes <span class="art">art. 1º, p. ú.</span>, exceto no que colidir com a legislação especial. O edital cobra só os arts. 1º, 3º, 4º, 11, 13, 14, 46, 47, 57, 78, 110, 120, 127, 176, 241–243 e 251 (texto completo em <b>Lei seca › Edital inteiro</b>, no site).</p>
+
+<h3>Do concurso ao exercício</h3>
+<div class="carreira">
+ <div class="et"><b>Concurso</b>Provas de 0 a 100; títulos valem no máximo 50. <span class="art">art. 14</span></div><div class="seta">→</div>
+ <div class="et"><b>Nomeação</b>É uma das 7 formas de provimento <span class="art">art. 11</span>; pode ser vitalícia, em comissão ou efetiva <span class="art">art. 13</span>.</div><div class="seta">→</div>
+ <div class="et"><b>Posse</b>"Ato que investe o cidadão em cargo público" <span class="art">art. 46</span>. São 8 requisitos <span class="art">art. 47</span>, e na Improbidade se acrescenta a declaração de bens <span class="art">Lei 8.429, art. 13</span>.</div><div class="seta">→</div>
+ <div class="et" style="border-top-color:var(--verde)"><b>Exercício</b>"Ato pelo qual o funcionário assume as atribuições"; o chefe comunica o início ao órgão competente <span class="art">art. 57</span>.</div>
+</div>
+<p class="cap">Conceitos-base: <b>funcionário público</b> é a pessoa legalmente investida em cargo público <span class="art">art. 3º</span>; <b>cargo público</b> é o conjunto de atribuições e responsabilidades cometidas a um funcionário <span class="art">art. 4º</span>. As 7 formas de provimento do art. 11: nomeação, transferência, reintegração, acesso, reversão, aproveitamento e readmissão.</p>
+
+<h3>A vida funcional em números</h3>
+<div class="tab-rolo"><table class="cel">
+<thead><tr><th>Tema</th><th>Regra</th><th>Artigo</th></tr></thead><tbody>
+<tr><td data-l="Tema"><b>Ponto</b></td><td data-l="Regra">Registro diário de entrada e saída. É <b>vedado dispensar</b> o funcionário do ponto, salvo os casos previstos em lei; quem dispensar responde.</td><td data-l="Artigo">120</td></tr>
+<tr><td data-l="Tema"><b>Falta</b></td><td data-l="Regra">Não compareceu: perde o vencimento <b>do dia</b>. Chegou na hora seguinte à do início ou saiu na última hora: perde <b>1/3</b> do dia.</td><td data-l="Artigo">110</td></tr>
+<tr><td data-l="Tema"><b>Adicional (quinquênio)</b></td><td data-l="Regra">A cada <b>5 anos</b>, contínuos ou não: <b>5%</b> sobre o vencimento, incorporado para todos os efeitos.</td><td data-l="Artigo">127</td></tr>
+<tr><td data-l="Tema"><b>Férias</b></td><td data-l="Regra"><b>30 dias</b> por ano. Não se desconta falta das férias. Acumular só por absoluta necessidade, até <b>2 anos</b>. Cai para <b>20 dias</b> com mais de 10 faltas (justificadas ou não) no ano anterior.</td><td data-l="Artigo">176</td></tr>
+<tr><td data-l="Tema"><b>Efetivo exercício</b></td><td data-l="Regra">Contam como trabalhados: férias, casamento (até 8 dias), luto de cônjuge, filhos, pais e irmãos (até 8 dias), luto de avós, netos, sogros, padrasto ou madrasta (até 2 dias), licença-gestante, licença-paternidade e outros.</td><td data-l="Artigo">78</td></tr>
+</tbody></table></div>
+
+<h3>Deveres × proibições</h3>
+<div class="dec">
+ <div class="cartao" style="border-left:5px solid var(--verde)"><b class="c-verde">Deveres (art. 241, entre outros)</b><ul>
+  <li>Ser <b>assíduo e pontual</b> (I).</li>
+  <li><b>Cumprir as ordens superiores</b>, representando quando forem <b>manifestamente ilegais</b> (II). Combina com o CPC 154, II: o oficial executa as ordens do juiz.</li>
+  <li><b>Guardar sigilo</b> sobre os assuntos da repartição (IV).</li>
+  <li><b>Representar</b> aos superiores sobre irregularidades; vale também denunciar à ouvidoria (V e p. ú.).</li>
+  <li>Tratar as pessoas com <b>urbanidade</b> (VI) e <b>residir</b> no local onde exerce o cargo, ou onde autorizado (VII).</li>
+  <li>Atender <b>prontamente</b>, com preferência, às requisições das autoridades judiciárias para a defesa do Estado em juízo (XI).</li></ul></div>
+ <div class="cartao" style="border-left:5px solid var(--vermelho)"><b class="c-vermelho">Proibições (arts. 242 e 243, entre outras)</b><ul>
+  <li>Retirar documento ou objeto da repartição sem permissão (242, II).</li>
+  <li>Deixar de comparecer sem causa justificada (242, IV); tratar de interesse particular na repartição (242, V).</li>
+  <li>Empregar material do serviço público em serviço particular (242, VIII).</li>
+  <li>Ser <b>procurador de partes</b> ou intermediário perante repartição, salvo para cônjuge ou parente até o <b>2º grau</b> (243, IX).</li>
+  <li><b>Praticar a usura</b> (243, VIII); <b>valer-se da qualidade de funcionário</b> para obter proveito (243, XI).</li>
+  <li>Incitar ou aderir a greves (243, VII) e fundar sindicato ou dele fazer parte (243, XII). <small>Esses dois incisos conflitam com a CF de 1988 (art. 37, VI e VII), mas a prova de lei seca cobra a letra do Estatuto.</small></li></ul></div>
+</div>
+
+<h3>Escada das penas disciplinares (art. 251)</h3>
+<p>Da mais leve para a mais grave. O edital cobra a <b>lista</b>; como cada pena é aplicada e o processo administrativo estão em artigos fora do recorte.</p>
+<div class="penas">
+ <div style="background:#5a7d9a;width:55%">I · Repreensão</div>
+ <div style="background:#3f6f95;width:64%">II · Suspensão</div>
+ <div style="background:#9a6700;width:73%">III · Multa</div>
+ <div style="background:#b3261e;width:82%">IV · Demissão</div>
+ <div style="background:#8a1c16;width:91%">V · Demissão a bem do serviço público</div>
+ <div style="background:#5c1410;width:100%">VI · Cassação de aposentadoria ou disponibilidade <small>(atinge quem já saiu da ativa)</small></div>
+</div>
+<p class="cap">Ligação com o art. 78, XIII: o afastamento por processo administrativo conta como efetivo exercício se o funcionário for declarado inocente ou se a pena for repreensão ou multa.</p>
+
+<h3>Improbidade (Lei 8.429/92): os dois artigos do edital</h3>
+<div class="dec">
+ <div class="cartao"><b>Art. 9º · enriquecimento ilícito</b><p>Auferir, mediante <b>ato doloso</b>, qualquer vantagem patrimonial indevida em razão do cargo. Exemplo do inciso I: receber dinheiro ou presente de quem tem interesse que possa ser atingido pela atuação do agente. Para o oficial, isso quer dizer não aceitar nada da parte, nem mesmo "para o café".</p></div>
+ <div class="cartao"><b>Art. 13 · declaração de bens</b><p>A posse e o exercício dependem da <b>declaração do imposto de renda</b>, que é atualizada <b>todo ano</b> e na saída do cargo. Quem se recusa a entregá-la no prazo ou presta declaração falsa recebe a pena de <b>demissão</b> <span class="art">§ 3º</span>.</p></div>
+</div>
+
+<!-- ======================= SIGLAS ======================= -->
+<h2 id="m7">Siglas</h2>
+<dl class="sig">
+ <dt>CGJ</dt><dd>Corregedoria Geral da Justiça (edita as NSCGJ)</dd>
+ <dt>CNJ</dt><dd>Conselho Nacional de Justiça (CF 103-B)</dd>
+ <dt>CSM</dt><dd>Conselho Superior da Magistratura do TJSP</dd>
+ <dt>DICOGE</dt><dd>Diretoria da Corregedoria Geral da Justiça</dd>
+ <dt>GRD</dt><dd>Guia de recolhimento da diligência do oficial</dd>
+ <dt>NSCGJ</dt><dd>Normas de Serviço da Corregedoria Geral da Justiça (Tomo I: ofícios de justiça)</dd>
+ <dt>RITJSP</dt><dd>Regimento Interno do Tribunal de Justiça de São Paulo</dd>
+ <dt>SADM</dt><dd>Seção Administrativa de Distribuição de Mandados</dd>
+ <dt>SMG</dt><dd>Sistema de Mandados Gratuitos</dd>
+ <dt>SPI · SGP</dt><dd>Secretaria da Primeira Instância · Secretaria de Gestão de Pessoas (organização interna)</dd>
+ <dt>UFESP</dt><dd>Unidade Fiscal do Estado de São Paulo (base do valor da diligência, NSCGJ 1.040)</dd>
+</dl>
+
+<!-- ======================= TESTE ======================= -->
+<h2 id="m8">Teste-se</h2>
+<p>Responda de cabeça antes de abrir.</p>
+<details><summary>1. O prazo do mandado não vai bastar. A quem o oficial pede mais tempo, e com que antecedência?</summary>Ao <b>juiz do feito</b>, sem devolver o mandado, por requerimento justificado em modelo padronizado, <b>48 horas</b> antes. <span class="art">NSCGJ 1.001, § 1º</span></details>
+<details><summary>2. Uma briga sobre o setor de atuação: quem decide, e qual é o recurso?</summary>É fora do processo: decide o <b>Juiz Corregedor Permanente da SADM</b>. Cabe recurso à <b>Corregedoria Geral</b>, em 15 dias, sem efeito suspensivo. <span class="art">NSCGJ 996 e 1.008</span></details>
+<details><summary>3. Quem redige o mandado?</summary>O <b>escrivão</b> ou o chefe de secretaria; no TJSP, o mandado é emitido no Ofício de Justiça. <span class="art">CPC 152, I · NSCGJ 1.000</span></details>
+<details><summary>4. Quem confere se o mandado está em ordem antes de distribuí-lo?</summary>A <b>SADM</b>. Se estiver irregular, pede a correção ao Ofício. <span class="art">NSCGJ 1.019</span></details>
+<details><summary>5. O mandado chegou para um endereço fora do seu setor. Em quanto tempo você devolve?</summary>Em até <b>24 horas</b>. Depois disso, só se a irregularidade for insanável. <span class="art">NSCGJ 1.023, § 1º</span></details>
+<details><summary>6. Quem edita as NSCGJ, e por qual tipo de ato?</summary>A <b>Corregedoria Geral da Justiça</b>, por <b>provimento</b> (as atuais vêm dos Provimentos CG 50/1989 e 30/2013, atualizados depois).</details>
+<details><summary>7. O CNJ pode editar regras para o TJSP?</summary>Pode: compete a ele expedir atos regulamentares no âmbito de sua competência, como a Res. CNJ 354/2020, que está no seu edital. <span class="art">CF 103-B, § 4º, I</span></details>
+<details><summary>8. Quem cobra os mandados com prazo vencido, e de quanto em quanto tempo?</summary>O <b>servidor responsável pela SADM</b> (ou o do Ofício), a cada <b>30 dias</b>, salvo prazo menor fixado pelo Juiz Corregedor Permanente. <span class="art">NSCGJ 1.002 e 1.022</span></details>
+<details><summary>9. Quem escolhe o oficial que preenche os mapas dos mandados gratuitos?</summary><b>Os demais oficiais</b> da vara ou do setor. <span class="art">NSCGJ 1.047</span></details>
+<details><summary>10. Quem fiscaliza a assiduidade e a disciplina do oficial ligado à SADM?</summary>O <b>Juiz Corregedor Permanente da SADM</b>, na função correcional. <span class="art">NSCGJ 1.005, IV</span></details>
+
+<details><summary>11. O oficial chega na hora seguinte à do início do expediente. O que perde?</summary><b>1/3</b> do vencimento do dia. Se não comparecer, perde o dia inteiro. <span class="art">Lei 10.261, art. 110</span></details>
+<details><summary>12. Quais são as 6 penas disciplinares do Estatuto, em ordem?</summary>Repreensão, suspensão, multa, demissão, demissão a bem do serviço público e cassação de aposentadoria ou disponibilidade. <span class="art">art. 251</span></details>
+<details><summary>13. O oficial pode ser procurador do irmão numa repartição pública?</summary>Pode: a proibição tem exceção para cônjuge e parente até o 2º grau, e irmão é parente de 2º grau. <span class="art">art. 243, IX</span></details>
+<details><summary>14. O que acontece com quem se recusa a entregar a declaração de bens?</summary>É punido com <b>demissão</b>, sem prejuízo de outras sanções. <span class="art">Lei 8.429, art. 13, § 3º</span></details>
+
+<h2>Fontes e limites</h2>
+<div class="cartao"><ul>
+ <li>Constituição Federal (arts. 92, 93, 96, 99, 103-B e 125), CPC (arts. 149–154) e NSCGJ, Tomo I, Cap. VII (texto de 10/12/2026), todos lidos na pasta <code>lei_seca</code>.</li>
+ <li>Composição do CSM: Regimento Interno do TJSP, arts. 15 e 16 (<a href="https://www.tjsp.jus.br/ConselhoSuperiorMagistratura">página do CSM</a>).</li>
+ <li>Secretarias: <a href="https://www.tjsp.jus.br/Secretarias">página de Secretarias do TJSP</a> e Relatório de Gestão de 2020. É <b>organização interna</b>: confira o organograma vigente antes de afirmar.</li>
+ <li>Estatuto (Lei 10.261/68): texto compilado da Assembleia Legislativa de SP. Improbidade (Lei 8.429/92): Planalto. Baixados em 13/12/2026.</li>
+</ul></div>
+</main>
+
+<script>
+/* ---------- Mapa 2: grafo ---------- */
+const COR={verde:'var(--verde)',vermelho:'var(--vermelho)',azul:'var(--azul)',amarelo:'var(--amarelo)',cinza:'var(--cinza)'};
+const NOS=[
+ {id:'juiz',l1:'Juiz',l2:'da causa',cor:'verde',tit:'Juiz da causa (juiz do feito)',itens:[
+  'O oficial executa as ordens do juiz a que estiver subordinado. <span class="art">CPC 154, II · NSCGJ 997, I</span>',
+  'A classificação do mandado segue a decisão dele. <span class="art">NSCGJ 1.014</span>',
+  'Recebe o pedido de prorrogação de prazo, 48 h antes, sem devolução do mandado. <span class="art">1.001, § 1º</span>',
+  'Recebe o pedido de arrombamento ou reforço policial; se deferido, o requerimento serve de ordem. <span class="art">1.024, §§ 2º e 3º</span>',
+  'Decide as dúvidas <b>dentro</b> do processo. <span class="art">996</span>']},
+ {id:'oficio',l1:'Ofício de',l2:'Justiça',cor:'azul',tit:'Ofício de Justiça · escrivão',itens:[
+  'Redige o mandado. <span class="art">CPC 152, I</span>',
+  'Emite e remete o mandado com as peças e a GRD; classifica. <span class="art">NSCGJ 1.000, 1.014</span>',
+  'Recebe o mandado de volta: o oficial entrega em cartório depois de cumprir. <span class="art">CPC 154, III · NSCGJ 1.001</span>',
+  'Todo mês, relaciona os mandados que estão com os oficiais e comunica ao Juiz Corregedor Permanente. <span class="art">1.017</span>',
+  'Cadastra e libera a certidão nos autos. <span class="art">1.034</span>']},
+ {id:'sadm',l1:'SADM',l2:'(servidor)',cor:'azul',tit:'SADM · servidor responsável',itens:[
+  'Confere as formalidades antes de distribuir. <span class="art">1.019</span>',
+  'Distribui pelo setor ou zona do CEP. <span class="art">1.007, 1.018</span>',
+  'Confere a devolução; se estiver irregular, o oficial corrige em 48 h. <span class="art">1.021</span>',
+  'Cobra os prazos vencidos a cada 30 dias. <span class="art">1.022</span>',
+  'Confere as certidões e os mapas de ressarcimento; faz o que o Juiz Corregedor atribuir. <span class="art">1.006</span>']},
+ {id:'corrperm',l1:'Juiz Corregedor',l2:'Permanente',cor:'vermelho',tit:'Juiz Corregedor Permanente da SADM',itens:[
+  'Exerce a função correcional sobre a SADM, os servidores e os oficiais: organização, prazos, ressarcimento, assiduidade e disciplina. <span class="art">1.005</span>',
+  'Pode remanejar oficiais de setor ou fazer rodízio. <span class="art">1.008, § 1º</span>',
+  'Decide as dúvidas <b>fora</b> do processo. <span class="art">996</span>',
+  'Assina a relação dos mandados pagos. <span class="art">1.042</span>']},
+ {id:'cgj',l1:'Corregedoria',l2:'Geral',cor:'vermelho',tit:'Corregedoria Geral da Justiça (CGJ)',itens:[
+  'Edita as NSCGJ por provimento (Provimentos CG 50/1989 e 30/2013).',
+  'Julga o recurso contra a decisão do Juiz Corregedor da SADM: 15 dias, sem efeito suspensivo, em instrumento apartado. <span class="art">996, p. ú.; 1.038</span>',
+  'A DICOGE, sua diretoria, recebe a relação dos gratuitos até o 8º dia útil, pelo SMG. <span class="art">1.046</span>']},
+ {id:'pres',l1:'Presidência',l2:'do TJ',cor:'azul',tit:'Presidência do Tribunal',itens:[
+  'Define os critérios para a SADM ser unidade administrativa própria. <span class="art">1.003, p. ú.</span>',
+  'Designa o oficial para acumular em outra comarca. <span class="art">1.052, II</span>',
+  'A ela se ligam as secretarias (SPI, SGP, STI…): <b>organização interna</b>.']},
+ {id:'csm',l1:'Conselho Sup.',l2:'Magistratura',cor:'amarelo',tit:'Conselho Superior da Magistratura (CSM)',itens:[
+  '7 desembargadores: Presidente, Vice, Corregedor-Geral, Decano e os 3 presidentes de Seção. <span class="art">RITJSP 15–16</span>',
+  'A divisão dos oficiais em setores observa as determinações dele. <span class="art">1.007</span>']},
+ {id:'diretor',l1:'Juiz Diretor',l2:'do Fórum',cor:'vermelho',tit:'Juiz Diretor do Fórum',itens:[
+  'Onde não há SADM própria, recebe o pedido de restituição de diligência paga a mais. <span class="art">1.043, I</span>',
+  'Em estado vizinho, os funcionários subordinados a ele dão ao oficial as informações do local. <span class="art">1.028, § 1º</span>']},
+ {id:'colegas',l1:'Outros',l2:'oficiais',cor:'cinza',tit:'Os colegas oficiais',itens:[
+  'Escolhem, em cada vara ou setor, o oficial que preenche os mapas dos gratuitos. <span class="art">1.047</span>',
+  'Dividem os plantões regular e de Júri por escala. <span class="art">998</span>']},
+ {id:'parte',l1:'Parte ou',l2:'interessado',cor:'cinza',tit:'Parte ou interessado',itens:[
+  'Recolhe a GRD do mandado pago. <span class="art">1.041</span>',
+  'Provê os meios (transporte, depósito de bens) ou deposita as despesas. <span class="art">1.025</span>',
+  'Não manda no oficial: o oficial cumpre a ordem do juiz.']}
+];
+(function(){
+ const svg=document.getElementById('grafo'),NS='http://www.w3.org/2000/svg',cx=210,cy=210,R=160,n=NOS.length;
+ const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const gA=el('g',{}),gN=el('g',{});svg.append(gA,gN);
+ NOS.forEach((no,i)=>{
+  const ang=-Math.PI/2+i*2*Math.PI/n; no.x=cx+R*Math.cos(ang); no.y=cy+R*Math.sin(ang);
+  const ln=el('line',{x1:cx,y1:cy,x2:no.x,y2:no.y,class:'aresta',stroke:COR[no.cor]});
+  if(no.cor==='vermelho')ln.setAttribute('stroke-dasharray','6 4');
+  no.ln=ln; gA.append(ln);
+  const g=el('g',{class:'gno',tabindex:0,role:'button','aria-label':no.tit});
+  g.append(el('rect',{x:no.x-48,y:no.y-19,width:96,height:38,rx:8,style:'stroke:'+COR[no.cor]}));
+  const t1=el('text',{x:no.x,y:no.y-3,'text-anchor':'middle','font-size':11.5,'font-weight':700});t1.textContent=no.l1;
+  const t2=el('text',{x:no.x,y:no.y+11,'text-anchor':'middle','font-size':11});t2.textContent=no.l2;
+  g.append(t1,t2); no.g=g; gN.append(g);
+  const abrir=()=>mostrar(no);
+  g.addEventListener('click',abrir); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}});
+ });
+ const c=el('g',{});c.append(el('circle',{cx,cy,r:44,fill:'var(--realce)',stroke:'var(--azul)','stroke-width':3}));
+ const a=el('text',{x:cx,y:cy-2,'text-anchor':'middle','font-size':13,'font-weight':700});a.textContent='Oficial de';
+ const b=el('text',{x:cx,y:cy+14,'text-anchor':'middle','font-size':13,'font-weight':700});b.textContent='Justiça';
+ c.append(a,b); gN.append(c);
+ function mostrar(no){
+  NOS.forEach(o=>{o.ln.classList.toggle('apagada',o!==no);o.g.classList.toggle('ativo',o===no)});
+  document.getElementById('painel').innerHTML=`<h3 style="color:${COR[no.cor]}">${no.tit}</h3><ul>${no.itens.map(x=>'<li>'+x+'</li>').join('')}</ul>`;
+ }
+})();
+
+/* ---------- Mapa 4: escada das normas ---------- */
+const DEGRAUS=[
+ {n:'Constituição Federal',q:'Congresso Nacional (emendas)',ex:'Arts. 92–99 e 125: órgãos do Judiciário, CNJ, autonomia; o tribunal faz o seu regimento e organiza as suas secretarias (art. 96). Está no edital.'},
+ {n:'Constituição do Estado de SP',q:'Assembleia Legislativa',ex:'Define a competência do TJSP (CF 125, § 1º).'},
+ {n:'Leis federais e estaduais',q:'Congresso (federais) · Assembleia (estaduais)',ex:'Federais: CPC, CPP, Lei 9.099/95, LEF, Lei 8.429/92. Estaduais: Lei 10.261/68 (Estatuto dos Servidores), Lei 11.608/03 (taxa judiciária) e a lei de organização judiciária, de iniciativa do TJ (CF 125, § 1º).'},
+ {n:'Regimento Interno do TJSP',q:'O próprio Tribunal (Órgão Especial)',ex:'Organiza os órgãos do Tribunal; os arts. 15 e 16 tratam do CSM. Base: CF 96, I, a.'},
+ {n:'Resoluções',q:'CNJ (vale para todo o Judiciário) · Órgão Especial do TJSP',ex:'Res. CNJ 354/2020 (atos por meio eletrônico), que está no edital. Base do CNJ: CF 103-B, § 4º, I.'},
+ {n:'Provimentos',q:'Conselho Superior da Magistratura · Corregedoria Geral',ex:'As NSCGJ nasceram dos Provimentos CG 50/1989 e 30/2013 e são atualizadas por novos provimentos. O Cap. VII é o capítulo dos oficiais.'},
+ {n:'Portarias',q:'Presidência · Corregedoria · juiz corregedor permanente',ex:'A SPI foi criada pela Portaria 7.410/2007. A SADM que é unidade própria registra as suas portarias e ordens de serviço em livro (NSCGJ 1.004, II).'},
+ {n:'Comunicados',q:'Corregedoria (Comunicado CG) e secretarias',ex:'Orientam a rotina: o motivo da devolução de mandado (NSCGJ 1.019, I), o agendamento remoto (1.029, I) e o Comunicado CG 753/2009 (1.039).'},
+ {n:'Ordens de serviço',q:'Juiz corregedor permanente ou chefia da unidade',ex:'Rotina interna da vara ou da SADM (livro do art. 1.004, II).'}
+];
+(function(){
+ const p=document.getElementById('pir'),info=document.getElementById('degInfo');
+ DEGRAUS.forEach((d,i)=>{
+  const b=document.createElement('button');b.className='deg';b.type='button';
+  b.style.width=(46+i*6.5)+'%';b.style.borderLeft='5px solid '+(i<3?'var(--cinza)':i<6?'var(--amarelo)':'var(--azul)');
+  b.innerHTML=`<b>${i+1}. ${d.n}</b><small>${d.q}</small>`;
+  b.onclick=()=>{p.querySelectorAll('.deg').forEach(x=>x.classList.remove('ativo'));b.classList.add('ativo');
+   info.innerHTML=`<b>${d.n}</b><br><small style="color:var(--suave)">Quem edita: ${d.q}</small><p style="margin:.4rem 0 0">${d.ex}</p>`};
+  p.append(b);
+ });
+})();
+</script>
+</body>
+</html>
