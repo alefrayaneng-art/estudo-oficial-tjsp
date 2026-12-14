@@ -2164,7 +2164,7 @@ function contagem(){
   $("#prova-card").innerHTML = `<div class="etapa">Minha prova</div>
     <b>${dias > 0 ? dias + " dias para a prova" : "Hoje é o dia da prova"}</b>
     <dl><dt>Data</dt><dd>domingo, 14/03/2027, à tarde</dd><dt>Local</dt><dd>${esc(MINHA.cidade)}</dd>
-    <dt>Inscrição</dt><dd>${MINHA.inscricao}</dd><dt>Cargo</dt><dd>Oficial de Justiça · 4ª RAJ</dd>
+    <dt>Cargo</dt><dd>Oficial de Justiça · 4ª RAJ</dd>
     ${pp ? `<dt>Próximo</dt><dd class="${urgente?"urg":""}">${esc(pp.o.split(",")[0].split("(")[0].trim())}<br>até ${dataBR(pp.fim)} · faltam ${falta(pp.fim)}</dd>` : ""}</dl>
     <button class="acao" id="abrirprova">Abrir Minha prova</button><button class="acao sec" id="fecharprova">Recolher</button>`;
   $("#abrirprova").onclick = () => { provaAberta(false); ir("minhaprova"); };
@@ -2187,7 +2187,7 @@ function telaMinhaProva(app){
    <div class="grade">
     <div class="cartao"><div class="etapa">Quando</div><b>Domingo, 14/03/2027, à tarde</b><br><small>${esc(MINHA.duracao)}. Horário exato: na convocação.</small></div>
     <div class="cartao"><div class="etapa">Onde</div><b>${esc(MINHA.cidade)}</b><br><small>Endereço ${esc(MINHA.endereco)}.</small></div>
-    <div class="cartao"><div class="etapa">Inscrição</div><b>${MINHA.inscricao}</b><br><small>${esc(MINHA.concurso)}</small></div>
+    <div class="cartao"><div class="etapa">Concurso</div><b>${esc(MINHA.concurso)}</b><br><small>número de inscrição: no seu comprovante</small></div>
     <div class="cartao"><div class="etapa">Vagas</div><b>18 na 4ª RAJ</b><br><small>5 reservadas a negros</small></div>
    </div>
    <h3>Cargo e concorrência</h3><p>${esc(MINHA.cargo)}.<br>${esc(MINHA.concorrencia)}.</p>
