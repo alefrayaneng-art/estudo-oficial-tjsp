@@ -153,6 +153,7 @@ small{font-size:.9rem} input[type=search]{background:var(--papel);color:var(--ti
     <button data-v="painel"><span class="ic">📊</span>Painel</button>
     <button data-v="lei"><span class="ic">⚖️</span>Lei seca</button>
     <button data-v="quemequem"><span class="ic">🧭</span>Quem é quem (mapas)</button>
+    <button data-v="livro"><span class="ic">📚</span>Livro do curso</button>
     <button data-v="dados"><span class="ic">💾</span>Meus dados</button>
   </nav>
 </aside>
@@ -2298,7 +2299,7 @@ registrarModulo({
  textoC: [
 {id:"C1", titulo:"Quem é funcionário e como entra", artigos:["EST1","EST3","EST4","EST11","EST13","EST14","EST46","EST47","EST57"], termos:["funcionario","cargo","provimento","posse","exercicio"],
  texto:`<p>O Estatuto (Lei 10.261/68) é o regime dos <b>funcionários públicos civis</b> do Estado de São Paulo. Ele vale para os 3 Poderes e para o Tribunal de Contas, exceto no que colidir com a legislação especial (art. 1º). Por isso o oficial de justiça do TJSP estuda esta lei, embora o Tribunal também tenha normas próprias.</p>
-<p>Para o Estatuto, [[funcionario]] é a pessoa legalmente investida em [[cargo]] público (arts. 3º e 4º). O cargo vago é preenchido por uma das 7 formas de [[provimento]] (art. 11), e a nomeação pode ser em caráter vitalício, em comissão ou efetivo (art. 13). Para o cargo efetivo, antes vem o concurso de provas ou de provas e títulos, com provas de 0 a 100 e títulos até 50 (art. 14).</p>
+<p>Para o Estatuto, [[funcionario]] é a pessoa legalmente investida em [[cargo]] (arts. 3º e 4º). O cargo vago é preenchido por uma das 7 formas de [[provimento]] (art. 11), e a nomeação pode ser em caráter vitalício, em comissão ou efetivo (art. 13). Para o cargo efetivo, antes vem o concurso de provas ou de provas e títulos, com provas de 0 a 100 e títulos até 50 (art. 14).</p>
 <p>Depois da nomeação vêm dois atos que a banca adora trocar. A [[posse]] investe o cidadão no cargo (art. 46) e depende dos 8 requisitos do art. 47, mais a declaração de imposto de renda (Lei 8.429, art. 13). O [[exercicio]] é quando ele assume as atribuições (art. 57), e o chefe da repartição comunica o início ao órgão competente.</p>`,
  pensar:{p:"Por que a lei separa posse e exercício, em vez de um ato só?", r:"Uma razão provável: a posse resolve o vínculo (quem é o titular do cargo, com os requisitos conferidos), e o exercício marca o início real do trabalho, que conta tempo e gera direitos. São momentos diferentes, e a lei registra cada um."}},
 {id:"C2", titulo:"A vida funcional em números", artigos:["EST78","EST110","EST120","EST127","EST176"], termos:["ponto","efetivoexercicio","quinquenio"],
@@ -7676,6 +7677,14 @@ TELAS.quemequem = app => {
    <p>Sete mapas para entender a estrutura: da cúpula do TJSP até o oficial; o grafo de quem faz o quê com você (juiz da causa, cartório, SADM, Juiz Corregedor, Corregedoria); o caminho do mandado; a escada das normas (CF, leis, regimento, resoluções, provimentos, portarias, comunicados); os instrumentos (mandado, certidão, auto, GRD); a regra dentro × fora do processo (NSCGJ 996); e o servidor no Estatuto (Lei 10.261/68), com deveres, proibições e a escada das penas. No fim, 14 perguntas de teste.</p>
    <p><a class="acao" href="mapas_institucionais_v01.html" target="_blank" rel="noopener">Abrir os mapas</a></p>
    <p><small>Abre numa aba nova. Os artigos citados estão completos em Lei seca › Edital inteiro.</small></p></div>`;
+};
+
+/* ---------- LIVRO: todos os módulos em texto corrido (página à parte) ---------- */
+TELAS.livro = app => {
+  app.innerHTML = `<div class="cartao"><h2>Livro do curso</h2>
+   <p>Todo o conteúdo dos módulos num texto só, para ler de ponta a ponta: a explicação corrida, os casos resolvidos com a resposta escondida, as pílulas, o glossário e as questões autorais com gabarito. Bom para ler no celular ou imprimir.</p>
+   <p><a class="acao" href="livro_estudo.html" target="_blank" rel="noopener">Abrir o livro</a></p>
+   <p><small>Abre numa aba nova. O progresso das trilhas não conta pelo livro: para registrar acertos, use as Trilhas A e B.</small></p></div>`;
 };
 
 /* ---------- DADOS ---------- */
