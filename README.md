@@ -1,8 +1,14 @@
-# Estudo: Oficial de Justiça TJSP 2027
+# Oficial de Justiça TJSP · estudos 2027
 
-Site de estudo pessoal para o concurso de Oficial de Justiça do TJSP (Vunesp, prova em 14/03/2027).
+[Abrir curso](https://alefrayaneng-art.github.io/estudo-oficial-tjsp/)
 
-- **Abrir:** https://alefrayaneng-art.github.io/estudo-oficial-tjsp/
-- Funciona no celular e no computador, sem login. O progresso fica guardado só no navegador de quem usa (localStorage); use "Exportar progresso" para levar de um aparelho a outro.
-- Conteúdo: lei seca (Planalto e NSCGJ), questões reais de provas públicas da Vunesp com gabarito oficial, questões autorais, revisão espaçada e videoaulas gratuitas do YouTube (links conferidos em 12/12/2026).
-- Material de estudo, sem vínculo com o TJSP nem com a Vunesp.
+Versão 13. Estudo independente. Consulte o [edital e as retificações na Vunesp](https://www.vunesp.com.br/TJSP2602).
+
+- 17 módulos e 1.278 questões autorais, incluindo 278 adaptações do material Muse. Parte do banco utiliza exercícios gerados a partir dos textos legais. A conferência editorial integral ainda está pendente.
+- Seis provas fixas com 70 questões objetivas e duas escritas. As 420 objetivas ficam reservadas até entregar a respectiva prova. A divisão de Direito é uma escolha pedagógica.
+- 32 simulados por bloco reutilizam itens do treino livre. Na oficina de escrita, as propostas das provas abrem depois da entrega.
+- Progresso, favoritos e rascunhos ficam no navegador. Exporte em Meus dados. A senha protege o arquivo exportado. Use apenas backups próprios.
+- Acervo pessoal permite importar .oj, PDF, TXT e EPUB localmente. Não há transferência automática de arquivos ao servidor. O pacote pessoal é separado do site. Importe novamente ao mudar de dispositivo ou de navegador.
+- Para estudar offline, extraia os arquivos e abra index.html. Os vídeos e links de fontes externas exigem internet. O navegador poderá tratar o progresso de arquivos locais separadamente da versão online.
+
+Lei seca e comentários são materiais auxiliares. A data da norma e o recorte do edital importam, inclusive nas questões históricas. Use o link da fonte oficial em caso de dúvida.
